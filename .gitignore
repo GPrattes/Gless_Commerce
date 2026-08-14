@@ -1,0 +1,26 @@
+# Arquivos de Build e Pacotes de Entrega
+build/
+*.zip
+*.tar.gz
+*.rar
+
+# Arquivos de Configuração Local e Variáveis de Ambiente
+.env
+.env.local
+*.log
+
+# Arquivos de IDEs e Editores
+.idea/
+.vscode/
+*.swp
+*.swo
+*.tmp
+
+# Arquivos do Sistema Operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Gerenciadores de Dependência (se utilizados no futuro)
+vendor/
+node_modules/

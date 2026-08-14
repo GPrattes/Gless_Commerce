@@ -1,0 +1,74 @@
+name: CI/CD Pipeline - Carrinho de Compras
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  lint-and-test:
+    name: Lint & Database Integration Test
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: carrinho_db
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_mysql
+
+      - name: Lint PHP files
+        run: |
+          echo "Verificando sintaxe dos arquivos PHP..."
+          find . -maxdepth 3 -name "*.php" -exec php -l {} \;
+
+      - name: Test Database Script Execution
+        run: |
+          echo "Testando importação do script SQL..."
+          mysql -h 127.0.0.1 -u root carrinho_db < database/schema.sql
+
+      - name: Test Connection via PHP CLI
+        run: |
+          php -r '
+            try {
+                $conn = new PDO("mysql:host=127.0.0.1;dbname=carrinho_db;charset=utf8", "root", "");
+                echo "Conexão com a base carrinho_db realizada com sucesso!\n";
+            } catch (Exception $e) {
+                echo "Erro: " . $e->getMessage() . "\n";
+                exit(1);
+            }
+          '
+
+  package-build:
+    name: Build & Package Zip Artifact
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create Zip Package
+        run: |
+          mkdir -p build
+          zip -r build/CARRINHO_PRO.zip . -x "*.git*"
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CARRINHO_PRO_Release
+          path: build/CARRINHO_PRO.zip
