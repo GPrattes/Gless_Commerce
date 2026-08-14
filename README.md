@@ -12,6 +12,10 @@ Sistema completo de **Carrinho de Compras** desenvolvido sob o nome **Glees-comm
 
 ---
 
+<div align="center">
+  <img src="assets/gif/demo_gless-commerce_20260814_202951.gif" width="750" alt="Glees-commerce Demo" style="border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+</div>
+
 ## 🎨 Características da Interface (Glees-commerce)
 
 - **Header / Navigation:** Logotipo com marca `Glees-commerce`, waveform SVG, contador dinâmico de itens no carrinho em badge flutuante e botão de ação rápido.

@@ -96,7 +96,7 @@ if (isset($_SESSION['carrinho'])) {
             </div>
 
             <div class="hero-image-container">
-                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800" alt="Headphone Premium Glees" class="hero-img">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop" alt="Headphone Premium Glees" class="hero-img">
             </div>
         </div>
     </section>
@@ -119,7 +119,7 @@ if (isset($_SESSION['carrinho'])) {
                     </div>
 
                     <div class="product-img-box">
-                        <img src="<?php echo htmlspecialchars($produto['imagem']); ?>" alt="<?php echo htmlspecialchars($produto['nome']); ?>">
+                        <img src="<?php echo htmlspecialchars($produto['imagem']); ?>" alt="<?php echo htmlspecialchars($produto['nome']); ?>" onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop';">
                     </div>
 
                     <span class="product-category-text"><?php echo htmlspecialchars($produto['categoria']); ?></span>
@@ -154,7 +154,7 @@ if (isset($_SESSION['carrinho'])) {
                     <p>Som potente para todos os momentos.</p>
                     <a href="#products" class="category-btn">Comprar Agora →</a>
                 </div>
-                <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=300" alt="Caixas de Som" class="category-img">
+                <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=300&auto=format&fit=crop" alt="Caixas de Som" class="category-img">
             </div>
 
             <div class="category-card cat-blue">
@@ -163,7 +163,7 @@ if (isset($_SESSION['carrinho'])) {
                     <p>Acessórios essenciais para seus dispositivos.</p>
                     <a href="#products" class="category-btn">Comprar Agora →</a>
                 </div>
-                <img src="https://images.unsplash.com/photo-1622445268465-843d63d03716?w=300" alt="Acessórios" class="category-img">
+                <img src="https://images.unsplash.com/photo-1622445268465-843d63d03716?w=300&auto=format&fit=crop" alt="Acessórios" class="category-img">
             </div>
 
             <div class="category-card cat-mint">
@@ -172,7 +172,7 @@ if (isset($_SESSION['carrinho'])) {
                     <p>Carregamento rápido. Zero cabos.</p>
                     <a href="#products" class="category-btn">Comprar Agora →</a>
                 </div>
-                <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300" alt="Carregadores Sem Fio" class="category-img">
+                <img src="https://images.unsplash.com/photo-1586816879360-004f5b0c51e3?w=300&auto=format&fit=crop" alt="Carregadores Sem Fio" class="category-img">
             </div>
         </div>
     </section>
